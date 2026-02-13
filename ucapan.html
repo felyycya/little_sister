@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💗</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* 🌸 FLOWER FALL */
+.flower{
+position:fixed;
+top:-40px;
+font-size:24px;
+pointer-events:none;
+animation:fall linear forwards;
+z-index:9999;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0.9;
+}
+}
+</style>
+
+</head>
+
+<body class="cv-bg">
+
+<audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HEADER -->
+<header class="cv-header">
+    <h1>Happy Birthday</h1>
+    <p>For Someone Special</p>
+</header>
+
+<!-- MAIN CARD -->
+<div class="cv-container">
+
+    <div class="profile-card">
+        <img src="image/profile.png" class="profile-img">
+        <h2>Firsya azzahra vaulen</h2>
+        <p class="role">My little sister</p>
+
+
+        <div class="date-box">
+            🎂 14 Februari 2014
+        </div>
+
+    <p>Selamat ulang tahun yaa adikku 💕<br><br>
+        Semoga di umur yang baru ini,
+        semua impian kamu satu per satu tercapai. 
+        Semoga kamu selalu sehat, bahagia, dan dikelilingi orang yang sayang kamu.<br><br></p>
+    </div>
+
+    <div class="content-card">
+        <h2 class="section-title">Ucapan Untukmu</h2>
+
+        <div class="message">
+            
+            Di umurmu yang sekarang, kaka cuma pengen kamu tahu kalau waktu berjalan cepat dan setiap tahun itu berarti kamu sedang tumbuh menjadi versi dirimu yang lebih dewasa.
+            Semoga di usia yang baru ini kamu bisa jadi pribadi yang lebih baik dari sebelumnya.<br> <br>
+
+            Ke depannya, kaka harap kamu bisa lebih mendengarkan nasihat ayah, ibu, kaka, dan orang-orang yang sayang sama kamu. 
+            Nggak semua aturan itu buat mengekang, justru banyak yang dibuat supaya kamu bisa melangkah dengan lebih aman dan benar. 
+            Belajar untuk nurut bukan berarti lemah, tapi tanda kalau kamu cukup dewasa untuk mengerti mana yang baik untuk masa depan. <br><br>
+            Jadilah anak yang bertanggung jawab,jaga sikap, jaga pergaulan, dan jangan malas untuk terus belajar. <br><br>
+            Dunia di luar sana tidak selalu mudah, jadi persiapkan dirimu dari sekarang dengan kebiasaan yang baik dan pikiran yang positif.
+            Aku percaya kamu bisa jadi seseorang yang lebih hebat dari hari ini. Semoga langkahmu ke depan selalu diberi kemudahan, rezeki yang baik, dan jalan hidup yang benar. 
+            Tetap rendah hati, tetap jadi pribadi yang baik, dan terus berkembang menjadi versi terbaik dari dirimu sendiri.<br><br>
+
+            Selamat bertambah usia. 
+            Terima kasih sudah jadi adik,
+            teman, dan orang yang selalu ada.
+            tetap ceria dan kuat yaa.
+
+            love you 💗
+        </div>
+
+        <h3 class="section-title">Memories 📸</h3>
+
+        <div class="gallery">
+            <img src="image/foto1.jpg">
+            <img src="image/foto3.jpg">
+            <img src="image/foto2.png">
+            <img src="image/foto4.jpg">
+            <img src="image/foto5.jpg">
+            <img src="image/foto6.jpg">
+        </div>
+    </div>
+
+</div>
+
+<script>
+// 🎵 AUTOPLAY MUSIK
+window.onload = function(){
+    let music = document.getElementById("bgMusic");
+    if(music){
+        music.volume = 0.7;
+        music.play().catch(()=>{
+            document.body.addEventListener("click",()=>music.play());
+        });
+    }
+
+    startFlowers();
+};
+
+// 🌸 BUNGA JATUH
+function startFlowers(){
+    setInterval(()=>{
+        let f = document.createElement("div");
+        f.className = "flower";
+        f.innerHTML = "🌸";
+
+        f.style.left = Math.random()*100 + "vw";
+        f.style.animationDuration = (Math.random()*3+4) + "s";
+
+        document.body.appendChild(f);
+
+        setTimeout(()=>{f.remove();},7000);
+    },200);
+}
+</script>
+
+</body>
+</html>
